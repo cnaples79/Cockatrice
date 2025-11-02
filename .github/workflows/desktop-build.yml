@@ -335,17 +335,6 @@ jobs:
           TARGET_MACOS_VERSION: ${{ matrix.override_target }}
         run: .ci/compile.sh --server --test --ccache "$CCACHE_SIZE" --vcpkg
 
-      - name: Inspect details of Mach-O binaries
-        shell: bash
-        run: |
-          for app in cockatrice oracle servatrice dbconverter; do
-            bin="build/$app/$app.app/Contents/MacOS/$app"
-            echo "Inspecting $app..."
-            vtool -show-build "$bin"
-            file "$bin"
-            lipo -info "$bin"
-          done
-
       - name: Sign app bundle
         if: matrix.make_package && (github.ref == 'refs/heads/master' || needs.configure.outputs.tag != null)
         env:
